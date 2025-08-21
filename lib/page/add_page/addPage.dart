@@ -62,8 +62,9 @@ class _AddPageState extends State<AddPage> {
                     setState(() {
                       loading = true;
                     });
-                  database.child(DateTime.now().millisecondsSinceEpoch.toString()).set({
-                    "id":DateTime.now().millisecondsSinceEpoch.toString(),
+                   final  id = DateTime.now().millisecondsSinceEpoch.toString();
+                  database.child(id).set({
+                    "id":id,
                     "input": noteController.text.toString()
                   }).then((value) {
                     Utils.toastMessage(msg: "your Data saved", bgColor: Colors.greenAccent.shade200, textColor: Colors.white);
